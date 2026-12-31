@@ -1,9 +1,10 @@
 # Validation environment and scope
-# All notebook code cells executed on Python 3.13.1, including fixed-cutoff and daily-refit
+# All notebook code cells executed on Python 3.13.18, including fixed-cutoff and daily-refit
 # evaluations and the future-series refit.
 # Direct package versions used for these checks:
 pandas==2.2.3
 numpy==2.2.2
 matplotlib==3.10.0
 scikit-learn==1.6.1
+scipy==1.15.2
 statsmodels==0.14.4
