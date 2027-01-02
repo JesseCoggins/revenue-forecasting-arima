@@ -17,6 +17,8 @@ The accompanying data dictionary reports revenue in millions of dollars. The CSV
 | ARIMA on daily changes | 0.3765 | 0.4887 |
 | Assume no daily change | 0.3746 | 0.4860 |
 
+**Why it doesn’t beat “no change.”** The model only looks one day back. Within about five days its forecast settles at the training average, a gain of about $33,000 a day. Revenue instead fell by about $22,000 a day on average during the test. That difference explains nearly all of the gap. Updating the forecast daily helps because each day’s change says something about the next.
+
 ## Model and 30-day forecast
 
 The Augmented Dickey–Fuller test gave a p-value of 0.1997 on levels and about 5.11 × 10⁻³⁰ after differencing. Exploratory plots of the full series informed the choice of one autoregressive lag. The holdout model is `ARIMA(1,0,0)` on daily changes.
@@ -32,7 +34,7 @@ A separate daily evaluation refits the same AR(1) model form on an expanding his
 | ARIMA, refitted before each next day | 0.3531 | 0.4408 |
 | Assume no daily change | 0.3746 | 0.4860 |
 
-A third comparison updates the last observation each day but keeps the original coefficients. Its MAE was 0.3526 and RMSE was 0.4404 million. New observations explain most of the difference in this sample. Daily refitting added no clear advantage. The notebook also exports all four schedules to `outputs/forecast_schedules.csv` for comparison. [Fixed-origin and daily-refit forecasts for all 146 holdout days](data/forecast_evaluation.csv)
+Longer forecasts didn’t beat the simple guess either. Over 117 overlapping 30-day windows, holding the latest revenue level flat gave lower error. [More comparisons](docs/additional-checks.md) · [All 146 test days](data/forecast_evaluation.csv)
 
 ## Run it yourself
 
@@ -41,10 +43,6 @@ The evaluation used Python 3.13.18, statsmodels 0.14.4 and NumPy 2.2.2. [Numeric
 Install the [Python requirements](requirements.txt) in a Jupyter environment and run the notebook from the repository root or `notebooks/`. The prepared series are included. [Training changes](data/train_dataset.csv) · [Holdout changes](data/test_dataset.csv) · [Cleaned series](data/cleaned_dataset.csv)
 
 Reruns write the prepared splits, paired forecasts, future levels and historical window errors to `outputs/`. Compare by day. The first column of each archived split is a zero-based row index.
-
-## How the horizon changes the conclusion
-
-For 117 overlapping 30-day windows, keeping the latest observed level flat gave lower pooled daily-level RMSE (2.7852 million) than the integrated ARIMA model with drift (2.8351 million). For 30-day sums the two errors were 67.29 and 68.87 million. This retrospective check reuses dates. A later untouched period would be needed to evaluate a new forecasting rule.
 
 ## Data source
 
